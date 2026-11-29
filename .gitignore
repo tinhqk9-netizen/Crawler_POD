@@ -1,5 +1,7 @@
 node_modules/
 .env
+.env.*
+!.env.example
 data/
 *.db
 screenshot-*.png
@@ -10,13 +12,9 @@ scratch-run.js
 .agent/
 .backup/
 .claude/
+docs/AI_RULES/
 docs/BACKUPS/
+docs/DATA_PACKETS/
 handoff.md
 logs/
 *.zip
-
-
-# Data packets contain a dump of production DB rows — proxy host/port and
-# encrypted marketplace session cookies. Never commit them; the packet builder
-# should write outside the repo.
-docs/DATA_PACKETS/

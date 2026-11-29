@@ -163,7 +163,7 @@ node src/mcp/index.js
 ### Environment Variables
 * `CRAWLER_DB_PATH` or `DB_PATH`: Custom path to `collector.db` (defaults to `./data/collector.db`).
 
-### MCP Client / AI Agent Configuration (`MCP Client.json`)
+### MCP Client Configuration (`mcp.json`)
 
 ```json
 {
@@ -195,10 +195,10 @@ node src/mcp/index.js
 }
 ```
 
-## 6. Phase Security Lock — MCP Client Read-Only Hardening
+## 6. Phase Security Lock — Read-Only Hardening
 
 ### Isolation & Permission Boundaries:
-1. **Zero External Write Access**: MCP Client process does NOT receive database credentials, file paths, or shell commands. It only interacts via stdio JSON-RPC.
+1. **Zero External Write Access**: The MCP client process does NOT receive database credentials, file paths, or shell commands. It only interacts via stdio JSON-RPC.
 2. **Dedicated OS User (`crawler_mcp_ro`)**:
    - System user with no sudo/admin privileges and `/sbin/nologin` shell.
    - Database directory permissions set to `755` (non-writable by `crawler_mcp_ro`), preventing creation, unlinking, and renaming of `collector.db`, `collector.db-wal`, and `collector.db-shm`.
@@ -217,7 +217,7 @@ node src/mcp/index.js
 * **MCP tools exposed**: exactly 6
 * **Arbitrary SQL**: DISABLED
 * **Shell/filesystem tool**: DISABLED
-* **Direct MCP Client DB access**: DENIED
+* **Direct Client DB access**: DENIED
 * **SQLite write protection**: PASS
 * **Filesystem write protection**: PASS
 * **Filesystem delete protection**: PASS

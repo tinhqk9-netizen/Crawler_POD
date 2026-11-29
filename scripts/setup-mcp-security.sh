@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # ==============================================================================
-# Setup Script: MCP Security Lock & Dedicated Read-Only OS User for MCP Client
+# Setup Script: MCP Security Lock & Dedicated Read-Only OS User
 # ==============================================================================
-# Resolves all MCP Client pre-flight audit requirements:
+# Resolves MCP pre-flight security audit requirements:
 # 1. Creates dedicated `crawler_mcp_ro` system user.
-# 2. Grants passwordless sudo (NOPASSWD) for MCP Client to run MCP as `crawler_mcp_ro`.
+# 2. Grants passwordless sudo (NOPASSWD) for MCP client to run as `crawler_mcp_ro`.
 # 3. Ensures directory traversal permissions on Node binary path.
 # 4. Sets read-only permissions for `crawler_mcp_ro` on data/ and collector.db.
 # ==============================================================================
@@ -15,7 +15,7 @@ MCP_USER="crawler_mcp_ro"
 PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 DATA_DIR="${PROJECT_ROOT}/data"
 DB_FILE="${DATA_DIR}/collector.db"
-NODE_BIN="/usr/bin/node"
+NODE_BIN="${NODE_BIN:-$(command -v node)}"
 
 echo "=== [1/5] Checking/Creating dedicated OS user: ${MCP_USER} ==="
 if id "${MCP_USER}" &>/dev/null; then
@@ -29,16 +29,13 @@ fi
 echo "=== [2/5] Configuring Passwordless Sudo for MCP Client ==="
 SUDOERS_FILE="/etc/sudoers.d/crawler_mcp_ro"
 cat << EOF > "${SUDOERS_FILE}"
-# Allow user running MCP Client/MCP to switch to crawler_mcp_ro without interactive password
+# Allow MCP host user to switch to crawler_mcp_ro without interactive password
 ALL ALL=(crawler_mcp_ro) NOPASSWD: ${NODE_BIN} ${PROJECT_ROOT}/src/mcp/index.js
 EOF
 chmod 0440 "${SUDOERS_FILE}"
 echo "Configured sudoers: ${SUDOERS_FILE}"
 
 echo "=== [3/5] Setting up Node.js Binary Traversal Permissions ==="
-# Ensure crawler_mcp_ro can execute Node from nvm
-chmod o+x /opt/app || true
-chmod o+rx /usr/local/lib/nodejs /usr/local/lib/nodejs /usr/local/lib/nodejs /usr/local/lib/nodejs /usr/local/lib/nodejs || true
 chmod o+rx "${NODE_BIN}" || true
 
 echo "=== [4/5] Setting up Read-Only Filesystem Permissions ==="

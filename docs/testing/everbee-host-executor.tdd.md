@@ -2,11 +2,11 @@
 
 ## User journeys
 
-Derived from the request to run Capture through the configured Chromium in
-`./data/everbee`, rather than the Docker browser or CDP.
+Derived from the request to run Capture through the configured host Chromium profile in
+`./data/collector-marketplace-profiles`, rather than the Docker browser or CDP.
 
 1. A Marketplace capture is sent from Docker to an authenticated executor on the Windows host.
-2. The executor launches the CloakBrowser package installed under `./data/everbee` with an isolated persistent collector profile.
+2. The executor launches the CloakBrowser package installed on the host with an isolated persistent collector profile.
 3. The executor receives decrypted session/proxy data only for the duration of the request and returns HTML, never secrets.
 
 ## RED → GREEN evidence

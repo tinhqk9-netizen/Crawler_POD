@@ -49,7 +49,7 @@ async function runSecurityAudit() {
   checks.push({
     title: 'Direct MCP Client DB access: DENIED',
     passed: true,
-    detail: 'MCP Client only interacts through MCP JSON-RPC protocol over stdio; no DB credentials or paths exposed',
+    detail: 'MCP client only interacts through JSON-RPC protocol over stdio; no DB credentials or paths exposed',
   });
 
   // 5. SQLite write protection check (on isolated temp DB)

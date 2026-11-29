@@ -1,7 +1,12 @@
 {
-  "name": "apify-collector",
-  "version": "1.0.0",
-  "description": "Multi-platform data collector powered by Apify",
+  "name": "crawler-pod",
+  "version": "2.0.0",
+  "description": "Multi-platform POD & Marketplace Competitive Intelligence Platform with Free-first Scrapers, PostgreSQL 3-Tier Storage, and MCP Server",
+  "author": "Nguyen Trong Tinh <tinhqk113@gmail.com>",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tinhqk9-netizen/Crawler_POD.git"
+  },
   "main": "server.js",
   "scripts": {
     "start": "node scripts/start-deps.js --optional && node server.js",

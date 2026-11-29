@@ -14,8 +14,8 @@ const { changedEtsyVariationSelections, etsyVariantInteractionOptions, marketpla
 
 const PORT = Number(process.env.EVERBEE_HOST_EXECUTOR_PORT || 9333);
 const HOST = process.env.EVERBEE_HOST_EXECUTOR_BIND || '127.0.0.1';
-const PROFILE_ROOT = process.env.EVERBEE_HOST_PROFILE_ROOT || './data/everbee\\.collector-marketplace-profiles';
-const CLOAK_MODULE = process.env.EVERBEE_CLOAK_MODULE || './data/everbee\\node_modules\\cloakbrowser\\dist\\index.js';
+const PROFILE_ROOT = process.env.EVERBEE_HOST_PROFILE_ROOT || path.resolve(process.cwd(), 'data', 'collector-marketplace-profiles');
+const CLOAK_MODULE = process.env.EVERBEE_CLOAK_MODULE || path.resolve(process.cwd(), 'node_modules', 'cloakbrowser', 'dist', 'index.js');
 const HEADLESS = process.env.EVERBEE_HOST_HEADLESS !== 'false';
 const activeProfiles = new Set();
 
